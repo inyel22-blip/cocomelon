@@ -3,108 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard API ATEI BARTIM v10</title>
+    <title>Dashboard ATEI BARTIM v12 Final</title>
 <style>
-  h1 {
-    color: #ff0000 !important;
-    font-weight: 800 !important;
+   h1 { color: #ff4d4d !important; font-weight: 800 !important; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; color: #f8fafc; margin: 16px; }
+  .container { max-width: 960px; margin: auto; }
+  .card { background: #19237e; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.3); margin-bottom: 18px; }
+  .config-card { background: #546e7a; border-left: 5px solid #19237e; }
+  h2 { color: #60a5fa; font-size: 17px; margin-top: 0; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  h3 { color: #facc15; font-size: 16px; margin-top: 0; }
+  .subtitle { color: #94a3b8; font-size: 13px; margin-bottom: 18px; word-break: break-word; }
+  .row, .grid { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > div, .grid > div { flex: 1; min-width: 160px; }
+  .form-group { margin-bottom: 12px; }
+  label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; color: #cbd5e1; }
+  input[type="text"], input[type="number"], input[type="password"] { width: 100%; padding: 8px 10px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; border-radius: 5px; box-sizing: border-box; font-size: 14px; }
+  input[readonly] { background-color: #334155; color: #94a3b8; font-weight: 600; }
+      button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+    margin-right: 6px;
+    
+    /* Efek timbul 3D & bayangan lembut */
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45), 0 8px 15px rgba(0, 0, 0, 0.35);
+    
+    /* Transisi membal (bouncy) yang hidup */
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
   }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f1f5f9; color: #1e293b; margin: 16px; }
-        .container { max-width: 960px; margin: auto; }
-        .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 18px; }
-        .config-card { background: #eff6ff; border-left: 5px solid #2563eb; }
-        h1 { color: #0f172a; margin-bottom: 5px; font-size: 22px; }
-        h2 { color: #1d4ed8; font-size: 17px; margin-top: 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
-        .subtitle { color: #64748b; font-size: 13px; margin-bottom: 18px; word-break: break-word; }
-        .row { display: flex; gap: 12px; flex-wrap: wrap; }
-        .row > div { flex: 1; min-width: 160px; }
-        .form-group { margin-bottom: 12px; }
-        label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; color: #334155; }
-        input[type="text"], input[type="number"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box; font-size: 14px; }
-        input[readonly] { background-color: #f8fafc; color: #475569; font-weight: 600; }
-        button { background: #2563eb; color: #fff; border: none; padding: 9px 15px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 13px; margin-top: 4px; margin-right: 6px; }
-        button:hover { background: #1e40af; }
-        .btn-green { background: #059669; }
-        .btn-green:hover { background: #047857; }
-        .btn-purple { background: #7c3aed; }
-        .btn-purple:hover { background: #6d28d9; }
-        .btn-amber { background: #d97706; }
-        .btn-amber:hover { background: #b45309; }
-        .btn-cyan { background: #0284c7; }
-        .btn-cyan:hover { background: #0369a1; }
-        .btn-gray { background: #475569; }
-        .btn-gray:hover { background: #334155; }
-        .btn-red { background: #dc2626; padding: 6px 12px; font-size: 12px; margin: 0; }
-        .btn-red:hover { background: #b91c1c; }
 
-        .console-wrapper { margin-bottom: 20px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
-        .console-header { background: #1e293b; color: #f8fafc; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
-        .console-header strong { font-size: 13px; font-family: 'Consolas', monospace; color: #e2e8f0; }
-        .console { background: #0f172a; color: #38bdf8; padding: 15px; font-family: 'Consolas', monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; min-height: 110px; max-height: 350px; overflow-y: auto; }
-        .badge-date { background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
-    </style>
+  button:hover {
+    filter: brightness(1.06);
+  }
+
+  /* Efek tombol amblas ke bawah saat jari menekan */
+  button:active {
+    transform: translateY(4px) scale(0.96);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45), 0 2px 5px rgba(0, 0, 0, 0.3);
+    filter: brightness(0.9);
+  }
+
+  button:last-child {
+    margin-bottom: 0 !important;
+  }
+  .btn-green { background: #059669; }
+  .btn-purple { background: #7c3aed; }
+  .btn-amber { background: #d97706; }
+  .btn-cyan { background: #0284c7; }
+  .btn-gray { background: #475569; }
+  .btn-red { background: #dc2626; padding: 6px 12px; font-size: 12px; margin: 0; }
+  .console-wrapper { margin-bottom: 20px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+  .console-header { background:#b388ff; color: #4a138c; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+  .console-header strong { font-size: 13px; font-family: 'Consolas', monospace; color: #f8fafc; }
+  .console { background: #4e342e; color: #facc15; padding: 15px; font-family: 'Consolas', monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; min-height: 110px; max-height: 350px; overflow-y: auto; }
+  .badge-date { background: #1e3a8a; color: #93c5fd; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+</style>
 </head>
 <body>
 
 <div class="container">
-    <h1>🛠 Dasbor API ATEI BARTIM v10</h1>
+    <h1>🛠 Dasbor ATEI BARTIM v11</h1>
     <div class="subtitle">
-        API: <code>https://api-absen.baritotimurkab.go.id💫(by.inyel)💫</code> | 
+        💥: <code>TAMIANG LAYANG 💫(by.inyel)💫</code> | 
         Tanggal Otomatis: <span class="badge-date" id="displayTanggal"></span>
     </div>
 
     <!-- KONFIGURASI HEADER & AUTENTIKASI -->
-<div class="card config-card" style="display: none;">
-  <h2>🔑 Konfigurasi Token, Device ID & Web QR</h2>
-  <div class="row">
-                <input type="text" id="baseUrl" value="https://api-absen.baritotimurkab.go.id/public/api">
+    <div class="card config-card">
+        <h2>🔑 Konfigurasi User ID & ID Unit</h2>
+        <!-- Base URL tetap disimpan secara tersembunyi -->
+    <div style="display: none;">
+    <label>Base URL API</label>
+    <input type="text" id="baseUrl" value="https://proxy-amin1.inyel79.workers.dev/public/api">
+</div>
+
+<!-- Wadah sejajar kiri-kanan dan berada pas di tengah -->
+<div style="display: flex; justify-content: center; gap: 12px; margin-top: 10px; flex-wrap: wrap;">
+  <div style="text-align: center; flex: 1; min-width: 130px;">
+    <label for="userId" style="display: block; margin-bottom: 5px;">User ID Pegawai</label>
+    <select id="userId" style="width: 100%; padding: 10px; border-radius: 6px; background: #1e293b; color: #ffffff; font-weight: bold; text-align: center; border: 1px solid #475569;">
+      <option value="2682" selected>DANIEL</option>
+      <option value="1324">MUHAMMAD AMIN</option>
+      <option value="1331">FAKHRUDINNOOR, A.Md</option>
+    </select>
+  </div>
+
+  <div style="text-align: center; flex: 1; min-width: 130px;">
+    <label for="qrUnitId" style="display: block; margin-bottom: 5px;">ID Unit</label>
+    <select id="qrUnitId" onchange="sinkronTanggalOtomatis()" style="width: 100%; padding: 10px; border-radius: 6px; background: #1e293b; color: #ffffff; font-weight: bold; text-align: center; border: 1px solid #475569;">
+      <option value="41" selected>KELURAHAN TAMIANG LAYANG</option>
+      <option value="31" selected>KECAMATAN DUSUN TIMUR</option>
+    </select>
+  </div>
+</div>
             </div>
-            <div class="form-group">
-                <label>User ID Pegawai</label>
-                <input type="number" id="userId" value="2682">
-            </div>
-            <div class="form-group">
-                <label>ID Unit QR</label>
-                <input type="number" id="qrUnitId" value="31" oninput="updateQrUrl()">
-            </div>
-        <div class="form-group">
-            <label>URL Web QR Server (Wajib Login Web Dahulu)</label>
-            <input type="text" id="qrFullUrl" value="https://presensi.baritotimurkab.go.id/get_qr/31">
         </div>
+        </div>
+        <div style="display: none;">
         <div class="form-group">
             <label>Authorization Bearer Token (API Mobile)</label>
-            <input type="text" id="bearerToken" value="YDZ0p6qlok7mURXSu7NOBlg5461R8EWL60wIsf4Z50742568">
+            <input type="text" id="bearerToken" value="Vrg0zvP0bv8oHgSZwnUmmDY1Y6QA1v2JlyYHGPbif7e359ad">
         </div>
         <div class="row">
             <div class="form-group">
                 <label>x-device-id (Aktif untuk API)</label>
-                <input type="text" id="deviceId" value="40622cf44ad36bb1">
+                <input type="text" id="deviceId" value="9A16C2806C859095">
             </div>
             <div class="form-group">
                 <label>Web device_id (Local Storage Login)</label>
-                <input type="text" id="webDeviceId" value="4ca74db83820d5de7a43991e5f75a1ba">
+                <input type="text" id="webDeviceId" value="">
             </div>
-            <div class="form-group">
+                            <div class="form-group">
                 <label>x-install-id</label>
-                <input type="text" id="installId" value="761392668472996190bfbe472b50c9b1626f413f41901ad8">
+                <input type="text" id="installId" value="761392668472596190|fb472b50c9b1626f413f41901ad8">
             </div>
         </div>
-        <button type="button" class="btn-gray" onclick="pakaiDeviceAndroid()">Gunakan Device ID Android</button>
-        <button type="button" class="btn-gray" onclick="pakaiDeviceWeb()">Gunakan Device ID Web</button>
-        <button type="button" class="btn-cyan" onclick="salinScriptConsole()">📋 Salin Script Ambil QR (Untuk Console Web)</button>
     </div>
+</div>
 
-    <!-- KONSOL LOG RESPON -->
-    <div class="console-wrapper">
-        <div class="console-header">
-            <strong>[Konsol Output API]</strong>
-            <button type="button" class="btn-red" onclick="clearConsole()">Bersihkan Konsol</button>
+<!-- PANEL LOGIN OTOMATIS & UPDATE KV -->
+<details open style="margin-top: 12px; margin-bottom: 16px; background: #16213e; border-radius: 8px; border: 1px solid #2e3e5e; padding: 12px;">
+    <summary style="font-size: 13px; font-weight: bold; color: #38bdf8; cursor: pointer; outline: none;">
+        🔐 Login Cepat & Auto-Simpan Token ke Proxy (KV)
+    </summary>
+    <div style="margin-top: 10px;">
+        <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+            <input type="text" id="loginNik" placeholder="NIK (16 Digit)" style="width: 55%; padding: 8px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; box-sizing: border-box;">
+            <input type="password" id="loginPass" placeholder="Password" style="width: 45%; padding: 8px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; box-sizing: border-box;">
         </div>
-        <div class="console" id="consoleBox">(💫inyel22@gmail.com💫)</div>
+        <div style="display: flex; gap: 8px;">
+            <input type="password" id="adminPinInput" value="123456" placeholder="PIN Proxy" style="width: 30%; padding: 8px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; box-sizing: border-box;">
+            <button type="button" onclick="loginDanSimpanKV()" style="width: 70%; padding: 8px; border-radius: 6px; border: none; background: #10b981; color: #fff; font-weight: bold; cursor: pointer;">
+                🔑 Login & Simpan Otomatis ke KV
+            </button>
+        </div>
     </div>
+</details>
 
-    <!-- 1. VERIFIKASI LOKASI, QR CHECK-IN & QR CHECK-OUT -->
-    <div class="card">
+<!-- KONSOL LOG RESPON -->
+<div class="console-wrapper">
+    <div class="console-header">
+        <div>
+            <strong>Konsol Output API</strong>
+            <span id="jamKonsol" style="margin-left: 8px; background: #020617; color: #4ade80; padding: 2px 8px; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 12px;">00:00:00 WIB</span>
+        </div>
+        <button type="button" class="btn-red" onclick="clearConsole()">Bersihkan Konsol</button>
+    </div>
+    <div class="console" id="consoleBox">(inyel22@gmail.com)</div>
+</div>
+
+<!-- 1. VERIFIKASI LOKASI, QR CHECK-IN & QR CHECK-OUT -->
+<div class="card">
         <h2>📍 1. Verifikasi Lokasi, Absen Masuk (QR In) & Absen Pulang (QR Out)</h2>
         <div class="row">
             <div class="form-group">
@@ -122,7 +179,7 @@
                 <input type="text" id="autoTanggal" readonly>
             </div>
             <div class="form-group">
-                <label>Token Hash QR (Tempel Hasil QR / Otomatis)</label>
+                <label>Token Hash QR (Otomatis)</label>
                 <input type="text" id="qrHash" value="34a08fca2e" oninput="updatePreviewQr()">
             </div>
         </div>
@@ -137,84 +194,18 @@
             </div>
         </div>
 
-        <button type="button" class="btn-cyan" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="tempelQrClipboard()">📥 Tempel Token QR dari Clipboard</button>
-        <button type="button" class="btn-red" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="ambilGpsAsli()">📍 Ambil GPS Browser</button>
-        <button type="button" class="btn-amber" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="verifikasiLokasi()">1. Verifikasi Lokasi</button>
+        <button type="button" class="btn-red" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="verifikasiLokasi()">1. Verifikasi Lokasi</button>
         <button type="button" class="btn-green" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="kirimQrIn()">2. Kirim Check-In</button>
-        <button type="button" class="btn-purple" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="kirimQrOut()">3. Kirim Check-Out</button>
-        <button type="button" class="btn-cyan" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="(async () => {
-    const baseUrl = val('baseUrl').replace(/\/$/, '');
-    const targetId = parseInt(val('qrUnitId'));
-    log(`➡️ GET ${baseUrl}/unit (Filter ID: ${targetId})`);
-    const res = await fetch(`${baseUrl}/unit`, { headers: getHeaders(true) });
-    const json = await res.json();
-    const list = Array.isArray(json) ? json : (json.data || []);
-    const ketemu = list.find(u => parseInt(u.id) === targetId);
-    log(`⬅️ Hasil Unit ID ${targetId}:\n` + JSON.stringify(ketemu || 'ID tidak ditemukan', null, 2));
-})()">🏢 Cek Detail 1 Unit Kerja (Filter ID)</button>
-        <button type="button" class="btn-amber" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="(async () => {
-    const baseUrl = document.getElementById('baseUrl').value.trim();
-    const token = document.getElementById('bearerToken').value.trim();
-    const deviceId = document.getElementById('deviceId').value.trim();
-    const konsol = document.querySelector('.console');
-    const log = (t) => { if(konsol){ konsol.textContent += t + '\n'; konsol.scrollTop = konsol.scrollHeight; } };
-
-    const daftar = [
-        { u: '/user/pegawai_unit', m: 'POST' },
-        { u: '/user/unit', m: 'GET' },
-        { u: '/user/lokasi', m: 'GET' },
-        { u: '/user/get_lokasi', m: 'GET' },
-        { u: '/user/dalam_daerah', m: 'POST' },
-        { u: '/user/luar_daerah', m: 'POST' },
-        { u: '/user/tugas_dinas', m: 'POST' },
-        { u: '/user/izin_sehari', m: 'POST' },
-        { u: '/user/izin_more_day', m: 'POST' },
-        { u: '/user/izin', m: 'GET' },
-        { u: '/user/cuti', m: 'GET' },
-        { u: '/user/riwayat', m: 'GET' },
-        { u: '/user/history', m: 'GET' },
-        { u: '/user/rekap', m: 'POST' },
-        { u: '/user/absen_masuk', m: 'POST' },
-        { u: '/user/absen_pulang', m: 'POST' },
-        { u: '/unit', m: 'GET' }
-    ];
-
-    log('\n🔍 Memulai pemindaian ' + daftar.length + ' rute API...');
-    for (const item of daftar) {
-        try {
-            const opsi = {
-                method: item.m,
-                headers: {
-                    'Authorization': 'Bearer ' + token,
-                    'x-device-id': deviceId,
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                }
-            };
-            if (item.m === 'POST') opsi.body = '{}';
-            const r = await fetch(baseUrl + item.u, opsi);
-            let statusKet = 'Tidak ada (404)';
-            if (r.status === 200) statusKet = '✅ AKTIF (200 OK)';
-            else if (r.status === 422) statusKet = '✅ AKTIF (Butuh data form)';
-            else if (r.status === 405) statusKet = '⚠️ ADA (Ganti metode GET/POST)';
-            else if (r.status === 401) statusKet = '🔒 Token kedaluwarsa';
-            log('[' + r.status + '] ' + item.m + ' ' + item.u + ' -> ' + statusKet);
-        } catch (e) {
-            log('[ERR] ' + item.u);
-        }
-    }
-    log('🏁 Pemindaian selesai.');
-})()">🔍 Scan Semua Rute API</button>
-        </div>
-
+        <button type="button" style="background-color: #1e3a8a; color: #ffffff; padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="kirimQrOut()">3. Kirim Check-Out</button>
+         <button type="button" class="btn-cyan" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="cekDetailUnit()">🏢 Cek Detail 1 Unit Kerja</button>
+    <button type="button" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="cekProfil()">👤 Cek Profil Pegawai</button>
+  </div>
     <!-- 2. CEK STATUS HARI INI, PROFIL & VERSI -->
     <div class="card">
         <h2>👤 2. Data Pegawai & Status Kehadiran Hari Ini</h2>
-        <button type="button" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="cekToday()">Cek Absen Hari Ini</button>
-        <button type="button" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="cekProfil()">Cek Profil Pegawai</button>
+        <button type="button" style="background-color: #facc15; color: #000000; padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="cekToday()">Cek Absen Hari Ini</button>
         <button type="button" class="btn-gray" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="cekVersi()">Cek Versi API</button>
-        <button type="button" class="btn-cyan" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="cekSesiPerangkat()">🔑 Cek Sesi Perangkat</button>
-        <button type="button" class="btn-amber" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-top: 8px;" onclick="loginAmbilToken()">🔑 Login & Ambil Bearer Token Baru</button>
+        <button type="button" style="background-color: #cbd5e1; color: #0f172a; padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="prosesRefreshToken()">⚡ Refresh Sesi / Token</button>
         </div>
 
     <!-- 3. REKAPITULASI & NILAI TPP -->
@@ -231,7 +222,7 @@
             </div>
         </div>
         <button type="button" class="btn-purple" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="cekRekapV2()">Cek Rekap Bulanan V2</button>
-        <button type="button" class="btn-green" style="padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="cekTpp()">Cek Nilai TPP</button
+        <button type="button" style="background-color: #f97316; color: #ffffff; padding: 16px 24px; font-size: 16px; width: 100%; margin-bottom: 8px;" onclick="cekTpp()">Cek Nilai TPP</button>
      </div>
 </div>
 
@@ -261,21 +252,86 @@ function updatePreviewQr() {
     document.getElementById('displayTanggal').textContent = tglStr;
     document.getElementById('autoTanggal').value = tglStr;
     document.getElementById('qrInPreview').value = `${tglStr}${hash}`;
-    document.getElementById('qrOutPreview').value = `${tglStr}${hash}`;
+   document.getElementById('qrOutPreview').value = `${tglStr}${hash}`;
 }
 
-function sinkronTanggalOtomatis() {
-    const now = new Date();
-    updatePreviewQr();
-    if (!document.getElementById('bulan').value) {
-        document.getElementById('bulan').value = now.getMonth() + 1;
+async function sinkronTanggalOtomatis() {
+  const now = new Date();
+  updatePreviewQr();
+  if (!document.getElementById('bulan').value) {
+    document.getElementById('bulan').value = now.getMonth() + 1;
+  }
+  if (!document.getElementById('tahun').value) {
+    document.getElementById('tahun').value = now.getFullYear();
+  }
+
+    const targetUnitId = parseInt(val('qrUnitId')) || 31;
+  const baseUrl = val('baseUrl').replace(/\/$/, '');
+  try {
+    // 1. Ambil waktu resmi dari server lewat proxy
+    let waktuAcuan = new Date();
+    try {
+      const resTime = await fetch('https://proxy-atei.inyel22.workers.dev/');
+            if (resTime.ok) {
+        const dataTime = await resTime.json();
+        if (dataTime.server_timestamp) {
+          waktuAcuan = new Date(dataTime.server_timestamp * 1000);
+        }
+      }
+    } catch (errTime) {
+      // Jika gagal memuat waktu server, otomatis gunakan waktu perangkat sebagai cadangan
     }
-    if (!document.getElementById('tahun').value) {
-        document.getElementById('tahun').value = now.getFullYear();
+
+    // 2. Ambil data unit & token QR
+    const res = await fetch(`${baseUrl}/unit`, { headers: getHeaders(true) });
+    const json = await res.json();
+    const arr = Array.isArray(json) ? json : (json.data || []);
+    const unit = arr.find(u => parseInt(u.id) === targetUnitId);
+
+    if (unit) {
+      const jamWib = parseInt(new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        hour12: false
+      }).format(waktuAcuan), 10);
+
+      const qrLama = document.getElementById('qrHash').value;
+
+      // Jadwal normal: 07:00-12:59 (In) dan 13:00-16:59 (Out)
+      if (jamWib >= 7 && jamWib < 8 && unit.qr_in) {
+        document.getElementById('qrHash').value = unit.qr_in;
+        if (qrLama !== unit.qr_in) {
+          log(`🔑 [SERVER TIME] QR Check-In (07-8 WIB) Unit ${targetUnitId}: ${unit.qr_in}`);
+        }
+      } else if (jamWib >= 16 && jamWib < 17 && unit.qr_out) {
+        document.getElementById('qrHash').value = unit.qr_out;
+        if (qrLama !== unit.qr_out) {
+          log(`🔑 [SERVER TIME] QR Check-Out (16-17 WIB) Unit ${targetUnitId}: ${unit.qr_out}`);
+        }
+      } else {
+        if (qrLama !== '') {
+          document.getElementById('qrHash').value = '';
+          const jamMenitWib = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            hour: '2-digit',
+            minute: '2-digit'
+          }).format(waktuAcuan);
+          log(`⏰[INFO] Di luar jam presensi 07:00-08:00 & 16:00-17:00 (Server: ${jamMenitWib} WIB).Token QR dikosongkan🙏.`);
+        }
+      }
+      updatePreviewQr();
     }
+  } catch (e) {
+    log(`⚠️ Gagal sinkron QR otomatis: ${e.message}`);
+  }
 }
 
 sinkronTanggalOtomatis();
+
+// Tambahan: Cek dan perbarui token QR otomatis setiap 40 detik (40.000 ms)
+setInterval(() => {
+  sinkronTanggalOtomatis();
+}, 40000);
 
 function pakaiDeviceAndroid() {
     document.getElementById('deviceId').value = '40622cf44ad36bb1';
@@ -288,8 +344,7 @@ function pakaiDeviceWeb() {
 }
 
 function salinScriptConsole() {
-    const unitId = val('qrUnitId') || '31';
-    const script = `fetch('/get_qr/${unitId}').then(r=>r.text()).then(t=>{const m=t.match(/\d{4}-\d{2}-\d{2}[a-zA-Z0-9]{8,20}/);const h=m?m[0]:t.trim();navigator.clipboard?.writeText(h);alert('Token QR Tersalin:\n'+h);});`;
+    const script = `fetch('/get_qr/${unitId}').then(r=>r.text()).then(t=>{const m=t.match(/\\d{4}-\\d{2}-\\d{2}[A-Za-z0-9]{8,20}/);const h=m?m[0]:t.trim();navigator.clipboard?.writeText(h);alert('Token QR Tersalin:\\n'+h);});`;
     navigator.clipboard?.writeText(script);
     log(`📋 Script Console tersalin ke clipboard!
 1. Buka tab presensi.baritotimurkab.go.id (setelah login)
@@ -340,8 +395,8 @@ function getHeaders(withAuth = true) {
 
 async function callApi(method, path, body = null, withAuth = true) {
     const url = `${val('baseUrl').replace(/\/$/, '')}${path}`;
-    log(`➡️ ${method} ${url}` + (body ? `
-Payload: ${JSON.stringify(body)}` : ''));
+    //log(`➡️ ${method} ${url}` + (body ? `
+//Payload: ${JSON.stringify(body)}` : ''));
 
     try {
         const options = {
@@ -360,10 +415,9 @@ Payload: ${JSON.stringify(body)}` : ''));
             const parsed = JSON.parse(text);
             formatted = JSON.stringify(parsed, null, 2);
             if (parsed && parsed.data && parsed.data.lat && parsed.data.long) {
-                document.getElementById('lat').value = parsed.data.lat;
-                document.getElementById('lng').value = parsed.data.long;
-                log(`🏢 Koordinat kantor otomatis diterapkan: ${parsed.data.lat}, ${parsed.data.long}`);
-            }
+  terapkanKoordinatDinamis(parsed.data.lat, parsed.data.long);
+  log(`📍 Koordinat kantor otomatis diterapkan (+ variasi GPS): ${val('lat')}, ${val('lng')}`);
+}
         } catch (e) {}
 
                 log(`⬅️ HTTP ${res.status} ${res.statusText}\n${formatted}`);
@@ -371,14 +425,87 @@ Payload: ${JSON.stringify(body)}` : ''));
         log(`❌ Error Jaringan / CORS Browser: ${err.message}`);
     }
 }
-
-
-function verifikasiLokasi() {
-    callApi('POST', '/user/verifikasi_loc', {
-        id: parseInt(val('userId')),
-        latitude: val('lat'),
-        longitude: val('lng')
+async function sinkronGpsDariUserId() {
+  const uid = val('userId');
+  if (!uid) return;
+  try {
+    const res = await fetch(`${val('baseUrl').replace(/\/$/, '')}/user/${uid}`, {
+      method: 'GET',
+      headers: getHeaders(true)
     });
+    const json = await res.json();
+    const d = Array.isArray(json.data) ? json.data : json.data;
+    if (d && d.lat && d.long) {
+      terapkanKoordinatDinamis(d.lat, d.long);
+      if (d.unit_id && document.getElementById('unitId')) {
+        document.getElementById('unitId').value = d.unit_id;
+      }
+      log(`📍 GPS & Unit otomatis disinkronkan untuk User ID ${uid} (${d.nm_unit || '-'})`);
+    }
+  } catch (e) {
+    log(`⚠️ Gagal sinkron koordinat otomatis: ${e.message}`);
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const inputUid = document.getElementById('userId');
+  if (inputUid) {
+    inputUid.addEventListener('change', sinkronGpsDariUserId);
+  }
+  sinkronGpsDariUserId();
+});
+
+function terapkanKoordinatDinamis(latDariServer, longDariServer) {
+  const baseLat = parseFloat(latDariServer);
+  const baseLng = parseFloat(longDariServer);
+  if (isNaN(baseLat) || isNaN(baseLng)) return;
+
+  const offsetLat = (Math.random() - 0.5) * 0.00006;
+  const offsetLng = (Math.random() - 0.5) * 0.00006;
+
+  document.getElementById('lat').value = (baseLat + offsetLat).toFixed(7);
+  document.getElementById('lng').value = (baseLng + offsetLng).toFixed(7);
+}
+
+async function verifikasiLokasi() {
+  const latVal = val('lat');
+  const lngVal = val('lng');
+  terapkanKoordinatDinamis(latVal, lngVal);
+
+  const url = `${val('baseUrl').replace(/\/$/, '')}/user/verifikasi_loc`;
+  const payload = {
+    id: parseInt(val('userId')),
+    latitude: latVal,
+    longitude: lngVal
+  };
+
+  log(`📍 Memverifikasi koordinat (${latVal}, ${lngVal})...`);
+
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: getHeaders(true),
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+
+    // Ambil dari json.data jika ada, atau langsung dari json
+    const d = json.data || json;
+    const isSukses = Boolean(d.success);
+    const ikon = isSukses ? '✅' : '❌';
+    const statusTeks = isSukses ? 'DI DALAM RADIUS' : 'DI LUAR RADIUS / GAGAL';
+    const pesan = d.message || d.msg || json.message || '-';
+    const infoTitik = d.koordinat ? `\n🎯 Titik Kantor: ${d.koordinat}` : '';
+
+    log([
+      `${ikon} VERIFIKASI LOKASI: ${statusTeks}`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `💬 Keterangan  : ${pesan}`,
+      `🌐 Lokasi Anda : ${latVal}, ${lngVal}${infoTitik}`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
+    ].join('\n'));
+  } catch (err) {
+    log(`❌ Gagal memverifikasi lokasi: ${err.message}`);
+  }
 }
 
 function kirimQrIn() {
@@ -397,40 +524,104 @@ function kirimQrOut() {
     });
 }
 
-function cekToday() {
-    callApi('POST', '/user/get_today', { id: parseInt(val('userId')) });
-}
+async function cekToday() {
+  const url = `${val('baseUrl').replace(/\/$/, '')}/user/get_today`;
+  const payload = { id: parseInt(val('userId')) };
+  log(`📅 Mengecek status absen hari ini...`);
 
-function cekProfil() {
-    callApi('GET', `/user/${val('userId')}`);
-}
-async function loginAmbilToken() {
-    const nikInput = prompt("Masukkan NIK Anda:", "");
-    const passInput = prompt("Masukkan Password Akun ATEI:");
-    if (!nikInput || !passInput) return;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: getHeaders(true),
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
 
-    const payload = {
-        nik: nikInput,
-        password: passInput,
-        device_id: val('deviceId')
-    };
-
-    const variasiRute = [
-        '/signin',
-        '/authenticate',
-        '/user/signin',
-        '/user/auth',
-        '/v1/login',
-        '/v3/login',
-        '/api/login'
-    ];
-
-    for (const rute of variasiRute) {
-        await callApi('POST', rute, payload, false);
+    const listData = Array.isArray(json.data) ? json.data : (json.data ? [json.data] : []);
+    if (!res.ok || listData.length === 0) {
+      log(`⚠️ Belum ada data absen hari ini (HTTP ${res.status}):\n${JSON.stringify(json, null, 2)}`);
+      return;
     }
+
+    const d = listData[0];
+    const ringkasan = [
+      `✅ STATUS ABSEN HARI INI (${d.date || getTanggalHariIni()})`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `🟢 Jam Masuk  : ${d.jam_in || 'Belum absen'} (${d.keterangan_in || '-'})`,
+      `🔴 Jam Pulang : ${d.jam_out || 'Belum absen'} (${d.keterangan_out || '-'})`,
+      `📝 Catatan    : ${d.ket_in || d.ket_out || 'Tidak ada catatan'}`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
+    ].join('\n');
+
+    log(ringkasan);
+  } catch (err) {
+    log(`❌ Gagal memuat absen hari ini: ${err.message}`);
+  }
+}
+async function cekDetailUnit() {
+  const baseUrl = val('baseUrl').replace(/\/$/, '');
+  const targetId = parseInt(val('qrUnitId') || val('unitId'));
+  log(`➡️ Memuat data unit kerja (ID: ${targetId})...`);
+
+  try {
+    const res = await fetch(`${baseUrl}/unit`, { headers: getHeaders(true) });
+    const json = await res.json();
+    const list = Array.isArray(json) ? json : (json.data || []);
+    const ketemu = list.find(u => parseInt(u.id) === targetId);
+
+    if (!ketemu) {
+      log(`⚠️ Unit ID ${targetId} tidak ditemukan (HTTP ${res.status})`);
+      return;
+    }
+
+    log([
+      `✅ HTTP ${res.status} OK - DETAIL UNIT KERJA (ID: ${ketemu.id || targetId})`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `🏢 Nama Unit  : ${ketemu.nm_unit || ketemu.name || '-'}`,
+      `📍 Latitude   : ${ketemu.lat || '-'}`,
+      `📍 Longitude  : ${ketemu.long || '-'}`,
+      `📏 Radius     : ${ketemu.radius || '-'} meter`,
+      `⏰ Jam Kerja  : ${ketemu.jam_masuk || '-'} s/d ${ketemu.jam_pulang || '-'}`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
+    ].join('\n'));
+  } catch (err) {
+    log(`❌ Gagal memuat unit: ${err.message}`);
+  }
 }
 
+async function cekProfil() {
+  const url = `${val('baseUrl').replace(/\/$/, '')}/user/${val('userId')}`;
+  log(`👤 Mengambil profil pegawai...`);
 
+  try {
+    const res = await fetch(url, { method: 'GET', headers: getHeaders(true) });
+    const json = await res.json();
+
+    if (!res.ok || !json.data) {
+      log(`⚠️ Gagal memuat profil (HTTP ${res.status}):\n${JSON.stringify(json, null, 2)}`);
+      return;
+    }
+
+    const d = Array.isArray(json.data) ? json.data[0] : json.data;
+    const ringkasan = [
+      `✅ PROFIL PEGAWAI (ID: ${d.id || '-'})`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `👤 Nama       : ${d.name || '-'}`,
+      `🆔 NIP        : ${d.nip || '-'}`,
+      `🪪 NIK        : ${d.nik || '-'}`,
+      `💼 Jabatan    : ${d.jabatan || '-'}`,
+      `🏢 Unit Kerja : ${d.nm_unit || '-'}`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `⏰ Jam Kerja  : ${d.jam_masuk || '-'} s/d ${d.jam_pulang || '-'} (${d.hari_kerja || '-'} hari)`,
+      `📍 Titik GPS  : ${d.lat || '-'}, ${d.long || '-'} (Radius: ${d.radius || '-'}m)`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
+    ].join('\n');
+
+    log(ringkasan);
+  } catch (err) {
+    log(`❌ Gagal memuat profil: ${err.message}`);
+  }
+}
 
 function cekVersi() {
     callApi('GET', '/version', null, false);
@@ -443,8 +634,57 @@ function cekRekap() {
     });
 }
 
-function cekTpp() {
-    callApi('GET', `/user/get_tpp/${val('userId')}/${val('bulan')}/${val('tahun')}`);
+async function cekTpp() {
+  const sekarang = new Date();
+  const bln = val('bulan') || (sekarang.getMonth() + 1);
+  const thn = val('tahun') || sekarang.getFullYear();
+  if (document.getElementById('bulan')) document.getElementById('bulan').value = bln;
+  if (document.getElementById('tahun')) document.getElementById('tahun').value = thn;
+
+  const url = `${val('baseUrl').replace(/\/$/, '')}/user/get_tpp/${val('userId')}/${bln}/${thn}`;
+  log(`📊 Mengambil rincian TPP Bulan ${bln}/${thn}...`);
+
+  try {
+    const res = await fetch(url, { method: 'GET', headers: getHeaders(true) });
+    const json = await res.json();
+
+    const listData = Array.isArray(json.data) ? json.data : (json.data ? [json.data] : []);
+    if (!res.ok || listData.length === 0) {
+      log(`⚠️ Data TPP belum tersedia (HTTP ${res.status}):\n${JSON.stringify(json, null, 2)}`);
+      return;
+    }
+
+    const d = listData[0];
+    const daftarBulan = [
+      '', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const indeksBulan = Number(d.month || bln);
+    const namaBulan = String(daftarBulan[indeksBulan] || indeksBulan);
+
+    const totalTL = (d.tl1 || 0) + (d.tl2 || 0) + (d.tl3 || 0) + (d.tl4 || 0);
+    const totalPSW = (d.psw1 || 0) + (d.psw2 || 0) + (d.psw3 || 0) + (d.psw4 || 0);
+    const tglUpdate = d.updated_at ? String(d.updated_at).split('T')[0] : '-';
+
+    const ringkasan = [
+      `✅ RINCIAN TPP - ${namaBulan.toUpperCase()} ${d.year || thn}`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `👤 Nama         : ${d.name || '-'} (${d.status_peg || '-'})`,
+      `🏆 Disiplin (DK): ${d.dk ?? 0}%`,
+      `📉 Potongan     : ${d.subtraction ?? 0}%`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `⏰ Terlambat    : ${totalTL}x (TL1:${d.tl1 || 0} | TL2:${d.tl2 || 0} | TL3:${d.tl3 || 0} | TL4:${d.tl4 || 0})`,
+      `🏃 Pulang Cepat : ${totalPSW}x (PSW1:${d.psw1 || 0} | PSW2:${d.psw2 || 0} | PSW3:${d.psw3 || 0} | PSW4:${d.psw4 || 0})`,
+      `❌ Tanpa Ket.   : TK ${d.tk || 0} | TU ${d.tu || 0}`,
+      `📄 LHKPN/TPTGR  : ${d.lhkpn || 0}% / ${d.tptgr || 0}%`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `🕒 Update       : ${tglUpdate} (${d.updated_by || '-'})`
+    ].join('\n');
+
+    log(ringkasan);
+  } catch (err) {
+    log(`❌ Gagal memuat TPP: ${err.message}`);
+  }
 }
 
 function ambilGpsAsli() {
@@ -462,22 +702,86 @@ function ambilGpsAsli() {
         (err) => log(`❌ Gagal mengambil GPS: ${err.message}`)
     );
 }
-function cekRekapV2() {
-    const sekarang = new Date();
-    const yyyy = sekarang.getFullYear();
-    const mm = String(sekarang.getMonth() + 1).padStart(2, '0');
-    const tanggalAwalBulan = `${yyyy}-${mm}-01`;
+async function cekRekapV2() {
+  const sekarang = new Date();
+  const blnInput = parseInt(val('bulan')) || (sekarang.getMonth() + 1);
+  const thnInput = parseInt(val('tahun')) || sekarang.getFullYear();
+  const mm = String(blnInput).padStart(2, '0');
+  const tanggalAwalBulan = `${thnInput}-${mm}-01`;
 
-    callApi('POST', '/user/get_rekap_bulanan_v2', {
-        id: parseInt(val('userId')),
-        date: tanggalAwalBulan
+  const url = `${val('baseUrl').replace(/\/$/, '')}/user/get_rekap_bulanan_v2`;
+  const payload = {
+    id: parseInt(val('userId')),
+    date: tanggalAwalBulan
+  };
+
+  log(`📋 Mengambil rekap absensi bulan ${mm}/${thnInput}...`);
+
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: getHeaders(true),
+      body: JSON.stringify(payload)
     });
+    const json = await res.json();
+
+    const listData = Array.isArray(json.data) ? json.data : (json.data ? [json.data] : []);
+    if (!res.ok || listData.length === 0) {
+      log(`⚠️ Data rekap bulan ${mm}/${thnInput} kosong (HTTP ${res.status}):\n${JSON.stringify(json, null, 2)}`);
+      return;
+    }
+
+    let jmlLengkap = 0;
+    const barisHarian = listData.map((item) => {
+      const tgl = (item.date || item.tgl_in || '-').slice(-2);
+      const jamIn = item.jam_in ? item.jam_in.slice(0, 5) : '--:--';
+      const jamOut = item.jam_out ? item.jam_out.slice(0, 5) : '--:--';
+      const ket = item.keterangan_in || '-';
+
+      if (item.jam_in && item.jam_out) jmlLengkap++;
+
+      const ikon = (item.jam_in && item.jam_out) ? '✅' : (item.jam_in ? '🟡' : '⬜');
+      return `${ikon} Tgl ${tgl} | In: ${jamIn} | Out: ${jamOut} (${ket})`;
+    });
+
+    const ringkasan = [
+      `📊 REKAP ABSENSI BULAN ${mm}/${thnInput}`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `📌 Total Tercatat : ${listData.length} hari (Lengkap In/Out: ${jmlLengkap} hari)`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      ...barisHarian,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
+    ].join('\n');
+
+    log(ringkasan);
+  } catch (err) {
+    log(`❌ Gagal memuat rekap bulanan: ${err.message}`);
+  }
 }
 
-function generateTokenQr() {
-    callApi('GET', '/user/generate-token-qr', {
-        id: parseInt(val('userId'))
+async function prosesRefreshToken() {
+  const url = `${val('baseUrl').replace(/\/$/, '')}/refresh`;
+  const payload = { id: parseInt(val('userId')) };
+  log(`➡️ POST ${url}\nPayload: ${JSON.stringify(payload)}`);
+
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: getHeaders(true),
+      body: JSON.stringify(payload)
     });
+    const text = await res.text();
+    const parsed = JSON.parse(text);
+
+    if (res.ok && parsed.token) {
+      document.getElementById('bearerToken').value = parsed.token;
+      log(`✅ HTTP ${res.status} OK - Token baru otomatis diperbarui:\n${parsed.token}`);
+    } else {
+      log(`⬅️ HTTP ${res.status}\n${text}`);
+    }
+  } catch (err) {
+    log(`❌ Gagal refresh token: ${err.message}`);
+  }
 }
 
 // 1. Fungsi Cek Status Harian (Ditambahkan Header Perangkat)
@@ -529,7 +833,7 @@ async function cekSesiPerangkat() {
     log("⏳ Memeriksa sesi perangkat ke server...");
     try {
         const idPegawai = val('userId') ? val('userId') : "2682";
-        const URL_LENGKAP = 'https://api-absen.baritotimurkab.go.id/public/api/user/' + idPegawai;
+        const URL_LENGKAP = 'https://proxy-atei.inyel22.workers.dev/api/user/' + idPegawai;
         
         const respons = await fetch(URL_LENGKAP, {
             method: 'GET',
@@ -624,11 +928,235 @@ setInterval(async function() {
     }
   } catch (e) {}
 }, 5000);
+function mulaiJamKonsol() {
+  const el = document.getElementById('jamKonsol');
+  if (!el) return;
+  setInterval(() => {
+    const waktu = new Date().toLocaleTimeString('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    }).replace(/\./g, ':');
+    el.textContent = `🕒 ${waktu}`;
+  }, 1000);
+}
+mulaiJamKonsol();
 </script>
 <script src="https://ipify.org"></script>
+<script>
+// 1. Muat token tersimpan dari memori aplikasi saat dibuka
+window.addEventListener('DOMContentLoaded', () => {
+    const savedToken = localStorage.getItem('atei_bearer_token');
+    if (savedToken) {
+        document.getElementById('bearerToken').value = savedToken;
+    }
+    // Jalankan pembaruan token otomatis jika endpoint refresh tersedia
+    autoRefreshToken();
+});
 
-</script>
+// 2. Fungsi untuk memperbarui token secara otomatis
+async function autoRefreshToken() {
+    const baseUrl = document.getElementById('baseUrl').value;
+    const deviceId = document.getElementById('deviceId').value;
+    const installId = document.getElementById('installId').value;
+    const currentToken = document.getElementById('bearerToken').value;
 
+    try {
+        // Sesuaikan '/refresh-token' dengan rute endpoint refresh di Worker Anda
+        const res = await fetch(`${baseUrl}/refresh-token`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${currentToken}`,
+                'x-device-id': deviceId,
+                'x-install-id': installId
+            }
+        });
 
+        const data = await res.json();
+        // Cek apakah server mengembalikan token baru (misal: data.token atau data.data.token)
+        const newToken = data.token || (data.data && data.data.token);
+        
+        if (res.ok && newToken) {
+            document.getElementById('bearerToken').value = newToken;
+            localStorage.setItem('atei_bearer_token', newToken);
+            console.log('Bearer Token berhasil diperbarui otomatis!');
+        }
+    } catch (err) {
+        console.log('Menggunakan token bawaan/tersimpan:', err);
+    }
+}
+(function() {
+    const userSelect = document.getElementById('userId');
+    const unitSelect = document.getElementById('qrUnitId');
+    if (!userSelect || !unitSelect) return;
+
+    const savedUsers = JSON.parse(localStorage.getItem('custom_users') || '[]');
+    const savedUnits = JSON.parse(localStorage.getItem('custom_units') || '[]');
+
+    savedUsers.forEach(u => userSelect.add(new Option(u.name, u.id)));
+    savedUnits.forEach(u => unitSelect.add(new Option(u.name, u.id)));
+
+    function buatFormTambah(targetSelect, labelTeks, storageKey) {
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'margin-top:6px;';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = `+ Tambah ${labelTeks}`;
+        btn.style.cssText = 'width:100%; padding:6px; font-size:11px; background:#2563eb; color:#fff; border:none; border-radius:6px; font-weight:bold;';
+
+        const box = document.createElement('div');
+        box.style.cssText = 'display:none; margin-top:6px; background:#0f172a; padding:6px; border-radius:6px; border:1px solid #334155;';
+        box.innerHTML = `
+        
+      <input type="text" placeholder="ID Angka (misal: 1234)" class="in-id" style="width:100%; padding:5px; margin-bottom:4px; border-radius:4px; border:1px solid #475569; background:#1e293b; color:#fff; font-size:11px;">
+         <input type="text" placeholder="Nama ${labelTeks}" class="in-nama" style="width:100%; padding:5px; margin-bottom:4px; border-radius:4px; border:1px solid #475569; background:#1e293b; color:#fff; font-size:11px;">
+            <button type="button" class="btn-simpan" style="width:100%; padding:5px; background:#16a34a; color:#fff; border:none; border-radius:4px; font-size:11px; font-weight:bold;">Simpan</button>
+        `;
+
+        btn.onclick = () => {
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        };
+
+        box.querySelector('.btn-simpan').onclick = () => {
+            const idVal = box.querySelector('.in-id').value.trim();
+            const namaVal = box.querySelector('.in-nama').value.trim().toUpperCase();
+            if (!idVal || !namaVal) return;
+
+            const listLama = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            listLama.push({ id: idVal, name: namaVal });
+            localStorage.setItem(storageKey, JSON.stringify(listLama));
+
+            targetSelect.add(new Option(namaVal, idVal, true, true));
+            targetSelect.dispatchEvent(new Event('change'));
+            box.querySelector('.in-id').value = '';
+            box.querySelector('.in-nama').value = '';
+            box.style.display = 'none';
+        };
+
+        wrap.appendChild(btn);
+        wrap.appendChild(box);
+        targetSelect.parentNode.appendChild(wrap);
+    }
+
+    buatFormTambah(userSelect, 'Pegawai', 'custom_users');
+    buatFormTambah(unitSelect, 'Unit', 'custom_units');
+})();
+window.addEventListener('DOMContentLoaded', () => {
+    const savedNik = localStorage.getItem('atei_saved_nik_v11');
+    const savedPass = localStorage.getItem('atei_saved_pass_v11');
+    if (savedNik) document.getElementById('loginNik').value = savedNik;
+    if (savedPass) document.getElementById('loginPass').value = savedPass;
+});
+async function loginDanSimpanKV() {
+    const nik = document.getElementById('loginNik').value.trim();
+    const password = document.getElementById('loginPass').value.trim();
+    const pin = document.getElementById('adminPinInput').value.trim();
+    const proxyUrl = "https://proxy-amin1.inyel79.workers.dev";
+    const box = document.getElementById('consoleBox');
+
+    if (!nik || !password || !pin) {
+        alert("Lengkapi NIK, Password, dan PIN Proxy!");
+        return;
+    }
+
+    if (box) box.innerHTML += `\n<span style="color:#38bdf8;">⏳ Mencoba login ke server (/public/api/api_login_v3)...</span>`;
+
+    try {
+        // Ambil ID perangkat terbaru dari input tersembunyi di dasbor
+        const devId = document.getElementById('deviceId')?.value.trim() || "";
+        const instId = document.getElementById('installId')?.value.trim() || "";
+
+        const resLogin = await fetch(`${proxyUrl}/public/api/api_login_v3`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "x-device-id": devId,
+                "x-install-id": instId,
+                "x-device-platform": "android",
+                "x-app-package": "com.digitalnative.atei_bartim",
+                "x-app-installer": "com.android.vending"
+            },
+            body: JSON.stringify({
+                nik: nik,
+                password: password,
+                device: {
+                    install_id: instId,
+                    platform: "android",
+                    device_id: devId,
+                    package_name: "com.digitalnative.atei_bartim",
+                    installer_package_name: "com.android.vending",
+                    is_expected_package: true
+                }
+            })
+        });
+
+        const rawText = await resLogin.text();
+        let dataLogin;
+        try {
+            dataLogin = JSON.parse(rawText);
+        } catch (e) {
+            if (box) box.innerHTML += `\n<span style="color:#f87171;">❌ Server membalas HTML (HTTP ${resLogin.status}).</span>`;
+            return;
+        }
+
+        const tokenBaru = dataLogin.token || dataLogin.data?.token || dataLogin.access_token;
+
+        if (!tokenBaru) {
+            if (box) box.innerHTML += `\n<span style="color:#f87171;">❌ Login gagal: ${dataLogin.message || JSON.stringify(dataLogin)}</span>`;
+            return;
+        }
+
+        if (box) box.innerHTML += `\n<span style="color:#4ade80;">✅ Login berhasil! Menyimpan token ke Cloudflare KV...</span>`;
+
+        const resKV = await fetch(proxyUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pin: pin, token: tokenBaru })
+        });
+        const dataKV = await resKV.json();
+
+        if (dataKV.status) {
+            localStorage.setItem('atei_saved_nik_v11', nik);
+            localStorage.setItem('atei_saved_pass_v11', password);
+            if (box) box.innerHTML += `\n<span style="color:#4ade80;">🚀 ${dataKV.message} NIK & Password tersimpan!</span>`;
+        } else {
+            if (box) box.innerHTML += `\n<span style="color:#f87171;">❌ Gagal simpan KV: ${dataKV.message}</span>`;
+        }
+    } catch (err) {
+        if (box) box.innerHTML += `\n<span style="color:#f87171;">❌ Error jaringan: ${err.message}</span>`;
+    }
+}
+
+(function() {
+  const originalFetch = window.fetch;
+  window.fetch = async function(...args) {
+    const response = await originalFetch.apply(this, args);
+    
+    // Baca header Rate Limit dari server
+    const limitMax = response.headers.get('X-RateLimit-Limit');
+    const limitSisa = response.headers.get('X-RateLimit-Remaining');
+    
+    if (limitSisa !== null) {
+      const pesanKuota = `📊 Sisa Kuota API: ${limitSisa} / ${limitMax || 60} per menit`;
+      
+      // Tampilkan di konsol bawaan jika fungsi log() tersedia
+      if (typeof log === 'function') {
+        log(pesanKuota);
+      }
+      
+      // Tampilkan peringatan jika kuota hampir habis (di bawah 10)
+      if (parseInt(limitSisa, 10) <= 10) {
+        alert(`⚠️ Peringatan: Sisa kuota API tinggal ${limitSisa} kali lagi! Tunggu 1 menit agar tidak terkena blokir sementara.`);
+      }
+    }
+    return response;
+  };
+})();
+<script>
 </body>
 </html>
